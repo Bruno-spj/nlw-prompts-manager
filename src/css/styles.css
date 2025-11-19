@@ -1,0 +1,281 @@
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--gray-900);
+  color: var(--white);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--gray-100);
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 62px 124px;
+  overflow-y: scroll;
+}
+
+.main-header {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Buttons */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  font-size: 14px;
+  height: 44px;
+  border-radius: 6px;
+  cursor: pointer;
+  gap: 10px;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--white);
+  border: 0.5px solid var(--gray-200);
+  color: var(--white);
+  padding: 0 16px;
+  transition: 0.5s;
+}
+
+.btn-outline:hover {
+  background: var(--gray-200);
+}
+
+.btn-primary {
+  background-color: var(--accent-600);
+  color: var(--white);
+  border: 1px solid var(--accent-500);
+  padding: 0 24px;
+  transition: opacity 0.5s;
+}
+
+.btn-primary:hover {
+  opacity: 0.8;
+}
+.w-150 {
+  width: 150px;
+  justify-content: center;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}
+
+
+.prompt-title {
+  font-size: 32px;
+  font-weight: 600;
+  outline: none;
+}
+
+
+.prompt-content {
+  outline: none;
+  font-size: 16px;
+  color: var(--white);
+  line-height: 32px;
+}
+
+.editable-wrapper {
+  position: relative;
+}
+
+.editable-wrapper::before {
+  content: attr(data-placeholder);
+  position: absolute;
+  color: var(--gray-200);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.editable-wrapper.is-empty::before{
+  opacity: 1;
+}
+
+#title-wrapper.is-empty{
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--gray-200);
+}
+
+#contet-wrapper.is-empty{
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray-200);
+  line-height: 32px;
+}
+
+.icon-button {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.open-toggle {
+  position: absolute;
+  top: 62px;
+  left: 62px;
+  display: none;
+}
+
+.sidebar{
+  width: 400px;
+  height: 100vh;
+  display: flex;
+  padding: 32px;
+  flex-direction: column;
+  gap: 50px;
+  background-color: var(--gray-800);
+  border-right: 0.5px solid var(--gray-700);
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Sidebar search + new prompt */
+.sidebar-content{
+  display: flex;
+  flex-direction: column;
+}
+
+
+.search-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--gray-700);
+  gap: 20px;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 22px;
+  transform: translateY(-50%); ;
+}
+
+.search-input {
+  background: transparent;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  outline: none;
+  color: var(--white);
+  font-size: 16px;
+  width: 100%;
+  height: 44px;
+  padding-left: 46px;
+}
+.search-input::placeholder {
+  color: var(--gray-200);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Prompt list item (from Figma) */
+.prompt-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prompt-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.prompt-item-body{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.prompt-item-title{
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prompt-item-description{
+  font-size: 12px;
+  color: var(--gray-100);
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* btn-icon: small circular icon button used for trash */
+.btn-icon{
+  width: 36px;
+  height: 36px;
+  padding: 6px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn-icon:hover{
+  background: var(--alert-800);
+}
+
+.icon-trash{
+  width: 20px;
+  height: 20px;
+  filter: none; /* keep original SVG colors */
+}
+
+

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="shortcut icon"
+      href="src/assets/favicon.svg"
+      type="image/x-icon"
+    />
+    <link rel="stylesheet" href="src/css/reset.css" />
+    <link rel="stylesheet" href="src/css/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="src/css/variaveis.css" />
+    <title>NLW - Prompts Manager</title>
+  </head>
+  <body>
+    <div class="app">
+      <button class="icon-button open-toggle" id="btn-open">
+        <img src="./src/assets/open.svg" alt="abrir menu" class="icon" />
+      </button>
+
+      <aside class="sidebar">
+        <header class="sidebar-header">
+          <img src="./src/assets/logo.svg" alt="logo" class="logo" />
+          <button class="icon-button" id="btn-collapse">
+            <img
+              src="./src/assets/collapse.svg"
+              alt="fechar menu"
+              class="icon"
+            />
+          </button>
+        </header>
+
+        <div class="sidebar-content">
+          <div class="search-container">
+            <div class="search-row">
+              <img
+                src="./src/assets/search.svg"
+                alt="buscar"
+                class="search-icon"
+              />
+              <input
+                id="search-input"
+                type="text"
+                class="search-input"
+                placeholder="Buscar prompts"
+              />
+            </div>
+
+            <button class="btn-primary btn btn-full" id="btn-new">
+              Novo prompt
+            </button>
+          </div>
+
+          <ul class="prompt-list" id="prompt-list"></ul>
+           
+          
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="main-header">
+          <button id="btn-copy" class="btn-outline btn">
+            <img class="icon" src="src/assets/copy.svg" alt="copiar" />
+            <span>Copiar</span>
+          </button>
+          <button id="btn-save" class="btn-primary btn w-150">Salvar</button>
+        </header>
+
+        <div
+          id="title-wrapper"
+          data-placeholder="Título do prompt"
+          class="editable-wrapper"
+        >
+          <h1 id="prompt-title" class="prompt-title" contenteditable="true">
+          </h1>
+        </div>
+
+        <div
+          id="contet-wrapper"
+          data-placeholder="Conteúdo do prompt ..."
+          class="editable-wrapper"
+        >
+          <div
+            id="prompt-content"
+            class="prompt-content"
+            contenteditable="true"
+          >
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="./src/js/index.js"></script>
+  </body>
+</html>
